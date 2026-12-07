@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="mu-travel-time 网页式旅行攻略规划师：AI 一次对话生成 Markdown 攻略草稿与单文件 HTML 旅行攻略网页，酒店门票价格走美团酒旅官方 API，路线距离走高德地图官方 API。">
+  <meta name="theme-color" content="#faf9f7">
+  <title data-en="mu-travel-time · Web Travel Itinerary Planner" data-zh="mu-travel-time · 网页式旅行攻略规划师">mu-travel-time · 网页式旅行攻略规划师</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🧳%3C/text%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    :root{
+      --bg:#faf9f7;--bg-warm:#f5f0eb;--card:#fff;--text:#2d2a26;--muted:#6b6560;
+      --border:#e8e2db;--accent:#c96442;--accent-bg:rgba(201,100,66,.08);
+      --green:#5a8a6a;--red:#c0705a;--radius:12px;--transition:.25s ease;
+      --font:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Hiragino Sans GB",sans-serif;
+      --serif:Georgia,"Noto Serif SC",serif;
+    }
+    html.dark{
+      --bg:#24211f;--bg-warm:#302b27;--card:#2c2825;--text:#f5eee8;--muted:#c6bcb4;
+      --border:#4b423c;--accent:#f0a27c;--accent-bg:rgba(240,162,124,.13);
+      --green:#8db99a;--red:#ee9284;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:74px}
+    body{margin:0;position:relative;z-index:0;color:var(--text);font-family:var(--font);line-height:1.65;-webkit-font-smoothing:antialiased}
+    .bg-layer{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 14% 8%,rgba(201,100,66,.12),transparent 28%),radial-gradient(circle at 50% 5%,rgba(201,100,66,.06),transparent 35%),radial-gradient(circle at 86% 18%,rgba(201,100,66,.07),transparent 35%),radial-gradient(circle at 25% 40%,rgba(201,100,66,.08),transparent 32%),radial-gradient(circle at 75% 55%,rgba(201,100,66,.06),transparent 38%),radial-gradient(circle at 35% 72%,rgba(201,100,66,.08),transparent 34%),radial-gradient(circle at 86% 88%,rgba(201,100,66,.10),transparent 30%),var(--bg)}
+    a{color:inherit}
+    a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    .container{max-width:1080px;margin:auto;padding:0 28px}
+    nav{position:fixed;inset:0 0 auto;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--border);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+    .nav-inner{height:58px;display:flex;align-items:center;justify-content:space-between;gap:16px;min-width:0}
+    .nav-logo{min-width:0;max-width:390px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .nav-links,.nav-right,.footer-badges{display:flex;align-items:center;gap:10px}
+    .nav-links{flex:0 0 auto;gap:18px;list-style:none;padding:0;margin:0}
+    .nav-links a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:.85rem;transition:color var(--transition)}
+    .nav-links a:hover{color:var(--accent)}
+    .lang-toggle,.theme-toggle{font:inherit;border:1px solid var(--border);border-radius:7px;background:transparent;color:var(--muted);height:30px;min-width:34px;cursor:pointer;transition:all var(--transition)}
+    .lang-toggle:hover,.theme-toggle:hover{border-color:var(--accent);color:var(--text);transform:translateY(-1px)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:650;border-radius:8px;transition:all var(--transition)}
+    .nav-cta{padding:6px 12px;font-size:.82rem;background:var(--text);color:var(--bg)}
+    .nav-cta:hover,.btn:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 7px 20px rgba(0,0,0,.06)}
+    section{padding:68px 0}
+    .hero{padding:138px 0 76px;text-align:left}
+    .hero-product{margin:0 0 16px;color:var(--text);font-size:.92rem;font-weight:750;letter-spacing:.02em}
+    .hero-badge{display:inline-flex;align-items:center;gap:7px;margin:0;color:var(--accent);background:var(--accent-bg);padding:5px 11px;border-radius:999px;font-size:.84rem;font-weight:650}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+    h1,h2{font-family:var(--serif)}
+    h1{font-size:clamp(2.5rem,6vw,5rem);line-height:1.06;letter-spacing:-.05em;max-width:900px;margin:22px 0 18px}
+    h2{font-size:clamp(1.8rem,3.5vw,2.65rem);line-height:1.2;letter-spacing:-.03em;margin:8px 0 28px}
+    em{color:var(--accent);font-style:normal}
+    .hero-sub{max-width:780px;margin:0;color:var(--muted);font-size:1.1rem}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .btn{padding:11px 16px;border:1px solid var(--border);color:var(--text)}
+    .btn-primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+    .btn-secondary{background:var(--card)}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:44px}
+    .stat{padding:18px 20px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);transition:all var(--transition)}
+    .stat:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 10px 30px rgba(0,0,0,.05)}
+    .stat-num{font-family:var(--serif);font-size:2.6rem;font-weight:800;line-height:1.05}
+    .stat-label{margin-top:8px;color:var(--muted);font-size:.78rem}
+    .section-label{margin:0;color:var(--accent);font-size:.8rem;font-weight:750;letter-spacing:.08em}
+    .scenario-list{display:grid;gap:10px;margin-top:24px}
+    .scenario{display:grid;grid-template-columns:42px minmax(170px,.75fr) minmax(0,2.5fr) auto;align-items:center;gap:16px;padding:16px 20px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);transition:all var(--transition)}
+    .scenario:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 10px 30px rgba(0,0,0,.06)}
+    .scenario-icon{width:40px;height:40px;display:grid;place-items:center;background:var(--bg-warm);border-radius:10px}
+    .scenario h3,.scenario p{margin:0}
+    .scenario h3{font-size:.96rem}
+    .scenario p{color:var(--muted);font-size:.88rem}
+    .tag{color:var(--accent);font-size:.72rem;font-weight:700;white-space:nowrap}
+    .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .card{display:flex;flex-direction:column;padding:22px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);transition:all var(--transition)}
+    .card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 10px 30px rgba(0,0,0,.06)}
+    .card h3{margin:0 0 10px;font-size:1rem;line-height:1.5}
+    .card p{margin:0;color:var(--muted);font-size:.88rem}
+    .hl-detail{margin-top:auto;padding-top:15px;color:var(--accent);font-size:.74rem;font-weight:700}
+    .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius)}
+    .comparison-table{width:100%;min-width:900px;border-collapse:collapse;background:var(--card);font-size:.84rem}
+    .comparison-table th,.comparison-table td{padding:15px 17px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+    .comparison-table thead th{background:var(--bg-warm);color:var(--muted);font-size:.76rem;letter-spacing:.03em}
+    .comparison-table thead th:nth-child(2){color:var(--accent)}
+    .comparison-table tbody th{color:var(--text);font-weight:700}
+    .comparison-table tbody td{color:var(--muted)}
+    .comparison-table tbody td:nth-child(2){color:var(--text)}
+    .comparison-table tbody tr{transition:background var(--transition)}
+    .comparison-table tbody tr:hover{background:var(--accent-bg)}
+    .comparison-table tbody tr:last-child th,.comparison-table tbody tr:last-child td{border-bottom:0}
+    .workflow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .workflow-card{padding:22px;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;transition:all var(--transition)}
+    .workflow-card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 10px 30px rgba(0,0,0,.06)}
+    .workflow-card h3{margin:0 0 9px;font-size:1rem}
+    .workflow-card p{margin:0;color:var(--muted);font-size:.88rem}
+    .trigger{display:block;margin-top:13px;color:var(--accent);font-size:.76rem;font-weight:700}
+    .version-note{margin:24px 0 0;padding:18px 20px;background:var(--accent-bg);border:1px solid var(--border);border-radius:var(--radius);color:var(--muted);font-size:.88rem;transition:all var(--transition)}
+    .version-note:hover{transform:translateY(-3px);border-color:var(--accent)}
+    .cta-section{padding:100px 0;text-align:center}
+    .cta-section h2{max-width:850px;margin:0 auto 18px;font-size:clamp(2.2rem,5vw,3.4rem);letter-spacing:-.035em}
+    .cta-section p{max-width:680px;margin:0 auto;color:var(--muted)}
+    .cta-section .actions{justify-content:center}
+    footer{padding:24px 0 38px}
+    .footer-badges{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+    .footer-badges a{display:inline-flex;transition:transform var(--transition)}
+    .footer-badges a:hover{transform:translateY(-2px)}
+    @media(max-width:1100px){.nav-links{display:none}.nav-logo{max-width:calc(100vw - 250px)}}
+    @media(max-width:768px){
+      .container{padding:0 20px}.hero{padding:118px 0 58px}section{padding:54px 0}
+      .cards,.workflow{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .scenario{grid-template-columns:42px minmax(0,1fr) auto}.scenario p{grid-column:2 / -1}.scenario .tag{grid-column:3;grid-row:1}
+      .nav-cta{display:none}.nav-logo{max-width:calc(100vw - 130px)}.cta-section{padding:76px 0}
+    }
+    @media(max-width:480px){.nav-logo{font-size:.84rem;max-width:calc(100vw - 122px)}.hero-sub{font-size:1rem}.stat{padding:15px}.stat-num{font-size:2.4rem}.scenario{grid-template-columns:38px minmax(0,1fr)}.scenario .tag{grid-column:2;grid-row:auto}.scenario p{grid-column:2}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+    @media(prefers-color-scheme:dark){
+      html:not(.js){
+        --bg:#24211f;--bg-warm:#302b27;--card:#2c2825;--text:#f5eee8;--muted:#c6bcb4;
+        --border:#4b423c;--accent:#f0a27c;--accent-bg:rgba(240,162,124,.13);
+        --green:#8db99a;--red:#ee9284;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true"></div>
+  <nav><div class="container nav-inner">
+    <div class="nav-logo"><span data-en="🧳 mu-travel-time · Web Travel Itinerary Planner" data-zh="🧳 mu-travel-time · 网页式旅行攻略规划师">🧳 mu-travel-time · 网页式旅行攻略规划师</span></div>
+    <ul class="nav-links">
+      <li><a href="#scenarios"><span data-en="Scenarios" data-zh="使用场景">使用场景</span></a></li>
+      <li><a href="#highlights"><span data-en="Highlights" data-zh="核心亮点">核心亮点</span></a></li>
+      <li><a href="#comparison"><span data-en="Comparison" data-zh="对比">对比</span></a></li>
+      <li><a href="#workflow"><span data-en="Workflows" data-zh="工作流">工作流</span></a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="Toggle language">中</button>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">☀️</button>
+      <a class="nav-cta" href="https://github.com/muippt/mu-travel-time" target="_blank" rel="noopener"><span data-en="GitHub" data-zh="GitHub">GitHub</span></a>
+    </div>
+  </div></nav>
+
+  <main>
+    <section class="hero"><div class="container">
+      <p class="hero-badge"><span class="dot"></span><span data-en="v2.0 · Open Source · MIT" data-zh="v2.0 · 开源发布 · MIT">v2.0 · 开源发布 · MIT</span></p>
+      <h1><span data-en="Turn one conversation into an <em>itinerary webpage worth sharing</em>." data-zh="把一次旅行对话，装订成<em>值得分享的旅行攻略网页</em>。">把一次旅行对话，装订成<em>值得分享的旅行攻略网页</em>。</span></h1>
+      <p class="hero-sub"><span data-en="AI travel itinerary planner: one sentence yields an itinerary draft and a travel itinerary webpage — hotel and ticket prices come from the official Meituan Travel API, route distances from the official AMap API, and anything unverifiable is labeled honestly." data-zh="AI 旅行攻略规划师：一句话生成攻略草稿与旅行攻略网页，景点、酒店、门票价格走美团酒旅官方 API，路线距离走高德地图官方 API，查不到的如实标注。">AI 旅行攻略规划师：一句话生成攻略草稿与旅行攻略网页，景点、酒店、门票价格走美团酒旅官方 API，路线距离走高德地图官方 API，查不到的如实标注。</span></p>
+      <div class="actions hero-actions">
+        <a class="btn btn-primary" href="https://github.com/muippt/mu-travel-time" target="_blank" rel="noopener"><span data-en="🌟 View on GitHub" data-zh="🌟 在 GitHub 上获取">🌟 在 GitHub 上获取</span></a>
+        <a class="btn btn-secondary" href="https://github.com/muippt/mu-travel-time/archive/refs/tags/v2.0.zip" target="_blank" rel="noopener"><span data-en="📦 Download Skill ZIP" data-zh="📦 下载 Skill ZIP">📦 下载 Skill ZIP</span></a>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-num">2</div><div class="stat-label"><span data-en="🧳 Deliverables" data-zh="🧳 双产物">🧳 双产物</span></div></div>
+        <div class="stat"><div class="stat-num">5</div><div class="stat-label"><span data-en="🗺️ Planning Stages" data-zh="🗺️ 规划阶段">🗺️ 规划阶段</span></div></div>
+        <div class="stat"><div class="stat-num">74</div><div class="stat-label"><span data-en="🎨 Design Systems" data-zh="🎨 品牌设计系统">🎨 品牌设计系统</span></div></div>
+        <div class="stat"><div class="stat-num">7</div><div class="stat-label"><span data-en="🧹 Quality Checks" data-zh="🧹 质检类别">🧹 质检类别</span></div></div>
+      </div>
+    </div></section>
+
+    <section id="scenarios"><div class="container">
+      <p class="section-label"><span data-en="💡 Usage Examples" data-zh="💡 使用场景示例">💡 使用场景示例</span></p>
+      <h2><span data-en="Start with the trip you actually want" data-zh="从真正想走的那趟旅行开始">从真正想走的那趟旅行开始</span></h2>
+      <div class="scenario-list">
+        <article class="scenario"><div class="scenario-icon">🏙️</div><h3><span data-en="Weekend City Break" data-zh="周末城市短途游">周末城市短途游</span></h3><p><span data-en="Turn a free weekend and your interests into a practical day-by-day itinerary." data-zh="把空闲周末和兴趣偏好变成可执行的逐日行程。">把空闲周末和兴趣偏好变成可执行的逐日行程。</span></p><div class="tag"><span data-en="CITY" data-zh="周末">周末</span></div></article>
+        <article class="scenario"><div class="scenario-icon">👨‍👩‍👧</div><h3><span data-en="Family Holiday" data-zh="家庭亲子假期">家庭亲子假期</span></h3><p><span data-en="Balance travelers, budget, hotel areas, and an easygoing schedule." data-zh="统筹人数、预算、住宿区域和轻松不赶路的安排。">统筹人数、预算、住宿区域和轻松不赶路的安排。</span></p><div class="tag"><span data-en="FAMILY" data-zh="亲子">亲子</span></div></article>
+        <article class="scenario"><div class="scenario-icon">🚗</div><h3><span data-en="Self-Drive Adventure" data-zh="自驾沿途探索">自驾沿途探索</span></h3><p><span data-en="Order stops and let the AMap API add real driving distances and times between them." data-zh="顺序规划停靠点，高德地图 API 算好景点间距离与用时。">顺序规划停靠点，高德地图 API 算好景点间距离与用时。</span></p><div class="tag"><span data-en="ROAD TRIP" data-zh="自驾">自驾</span></div></article>
+        <article class="scenario"><div class="scenario-icon">💰</div><h3><span data-en="Budget Comparison" data-zh="多档预算比较">多档预算比较</span></h3><p><span data-en="Compare economy, comfort, and premium options with real Meituan Travel prices before choosing where to save or splurge." data-zh="比较经济、舒适、高端三档方案，酒店门票用美团酒旅真实价格，再决定预算分配。">比较经济、舒适、高端三档方案，酒店门票用美团酒旅真实价格，再决定预算分配。</span></p><div class="tag"><span data-en="BUDGET" data-zh="预算">预算</span></div></article>
+      </div>
+    </div></section>
+
+    <section id="highlights"><div class="container">
+      <p class="section-label"><span data-en="✨ Core Highlights" data-zh="✨ 核心亮点">✨ 核心亮点</span></p>
+      <h2><span data-en="Less stitching together, more looking forward to the trip" data-zh="少点拼拼凑凑，多点出发前的期待">少点拼拼凑凑，多点出发前的期待</span></h2>
+      <div class="cards">
+        <article class="card hl"><h3><span data-en="🔌 Meituan Travel × AMap Official APIs" data-zh="🔌 美团酒旅 × 高德地图官方 API">🔌 美团酒旅 × 高德地图官方 API</span></h3><p><span data-en="Real hotel, ticket, and attraction prices with bookable links, plus driving distances and times between attractions; without keys it falls back to live search, and unverifiable facts are labeled honestly." data-zh="酒店、门票、票务真实价格与可预订链接，景点间驾车距离与用时；无 Key 自动降级联网搜索，查不到的如实标注「未查证」。">酒店、门票、票务真实价格与可预订链接，景点间驾车距离与用时；无 Key 自动降级联网搜索，查不到的如实标注「未查证」。</span></p></article>
+        <article class="card hl"><h3><span data-en="🧳 One Conversation, Two Keepable Results" data-zh="🧳 一次对话，留下两份成果">🧳 一次对话，留下两份成果</span></h3><p><span data-en="Get an editable itinerary and a single-file itinerary webpage from one conversation; confirm the draft before design begins." data-zh="一次对话生成可编辑攻略草稿与单文件攻略网页，草稿确认后再设计。">一次对话生成可编辑攻略草稿与单文件攻略网页，草稿确认后再设计。</span></p></article>
+        <article class="card hl"><h3><span data-en="🎨 Give Every Trip Its Own Visual Voice" data-zh="🎨 让每趟旅行拥有自己的视觉性格">🎨 让每趟旅行拥有自己的视觉性格</span></h3><p><span data-en="Shape each itinerary webpage with Intent, Signature, and Constraint, using 74 brand design systems as references rather than fixed templates." data-zh="先定设计意图、标志与约束，参考 74 品牌库而非固定模板。">先定设计意图、标志与约束，参考 74 品牌库而非固定模板。</span></p></article>
+        <article class="card hl"><h3><span data-en="📱 Open Locally, Share Only When You Want" data-zh="📱 本地即开，想分享时再分享">📱 本地即开，想分享时再分享</span></h3><p><span data-en="Open the self-contained itinerary webpage locally without building; publish to GitHub Pages, Tencent Cloud, or any static host you already use only when you want a mobile link." data-zh="攻略网页免构建本地打开，可选上线 GitHub Pages、腾讯云等静态托管，想分享时再分享。">攻略网页免构建本地打开，可选上线 GitHub Pages、腾讯云等静态托管，想分享时再分享。</span></p></article>
+      </div>
+    </div></section>
+
+    <section id="comparison"><div class="container">
+      <p class="section-label"><span data-en="📌 Comparison" data-zh="📌 与同类工具对比">📌 与同类工具对比</span></p>
+      <h2><span data-en="A plan and a page, without the usual handoffs" data-zh="攻略与网页一次到手，省去中间反复搬运">攻略与网页一次到手，省去中间反复搬运</span></h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison table">
+        <table class="comparison-table">
+          <thead><tr>
+            <th scope="col"><span data-en="Dimension" data-zh="维度">维度</span></th>
+            <th scope="col">🧳 mu-travel-time</th>
+            <th scope="col"><span data-en="Manual Travel Planning" data-zh="手工做攻略">手工做攻略</span></th>
+            <th scope="col"><span data-en="Generic AI-Generated Itinerary" data-zh="普通 AI 生成攻略">普通 AI 生成攻略</span></th>
+          </tr></thead>
+          <tbody>
+            <tr><th scope="row"><span data-en="Deliverables" data-zh="交付成果">交付成果</span></th><td><span data-en="Markdown + single-file HTML" data-zh="Markdown + 单文件 HTML">Markdown + 单文件 HTML</span></td><td><span data-en="Manual notes and files" data-zh="手动整理笔记与文件">手动整理笔记与文件</span></td><td><span data-en="Usually text only" data-zh="通常只有文字">通常只有文字</span></td></tr>
+            <tr><th scope="row"><span data-en="Current Information" data-zh="时效信息">时效信息</span></th><td><span data-en="Meituan Travel × AMap APIs / live search / Unverified labels" data-zh="美团酒旅 × 高德官方 API / 联网搜索 / 未查证标注">美团酒旅 × 高德官方 API / 联网搜索 / 未查证标注</span></td><td><span data-en="Manual research" data-zh="手动查找核对">手动查找核对</span></td><td><span data-en="Model-dependent" data-zh="取决于模型">取决于模型</span></td></tr>
+            <tr><th scope="row"><span data-en="Visual Design" data-zh="视觉设计">视觉设计</span></th><td><span data-en="74 references + 7 review categories" data-zh="74 个设计参考 + 7 类质检">74 个设计参考 + 7 类质检</span></td><td><span data-en="Separate design tools" data-zh="另用设计工具">另用设计工具</span></td><td><span data-en="Plain or generic output" data-zh="纯文本或通用页面">纯文本或通用页面</span></td></tr>
+            <tr><th scope="row"><span data-en="Opening and Sharing" data-zh="打开与分享">打开与分享</span></th><td><span data-en="Local, no build; optional multi-platform hosting" data-zh="本地免构建；可选多平台上线">本地免构建；可选多平台上线</span></td><td><span data-en="Tool-dependent" data-zh="取决于工具">取决于工具</span></td><td><span data-en="Often needs another tool" data-zh="常需换个工具">常需换个工具</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div></section>
+
+    <section id="workflow"><div class="container">
+      <p class="section-label"><span data-en="🚀 Workflows" data-zh="🚀 工作流">🚀 工作流</span></p>
+      <h2><span data-en="From five trip details to two finished outputs" data-zh="从 5 项出行信息，到 2 份完整成果">从 5 项出行信息，到 2 份完整成果</span></h2>
+      <div class="workflow">
+        <article class="workflow-card"><h3><span data-en="Five-Stage Travel Planning Pipeline" data-zh="五阶段旅行规划流水线">五阶段旅行规划流水线</span></h3><p><span data-en="Five details → research → confirmed draft → designed itinerary webpage" data-zh="五项信息 → 资料采集 → 确认草稿 → 设计攻略网页">五项信息 → 资料采集 → 确认草稿 → 设计攻略网页</span></p><span class="trigger" data-en="TRIGGER: Plan a three-day Hangzhou trip." data-zh="触发：规划杭州 3 日游">触发：规划杭州 3 日游</span></article>
+        <article class="workflow-card"><h3><span data-en="Live Research with Graceful Fallbacks" data-zh="鲜活数据采集与降级">鲜活数据采集与降级</span></h3><p><span data-en="Meituan Travel × AMap official APIs or live search; unresolved facts marked Unverified" data-zh="美团酒旅 × 高德官方 API 或联网搜索；未知信息标注未查证">美团酒旅 × 高德官方 API 或联网搜索；未知信息标注未查证</span></p><span class="trigger" data-en="TRIGGER: Check Beijing hotel and ticket prices." data-zh="触发：查北京酒店和门票价格">触发：查北京酒店和门票价格</span></article>
+        <article class="workflow-card"><h3><span data-en="Design-Led Itinerary Webpage Generation" data-zh="设计驱动的攻略网页生成">设计驱动的攻略网页生成</span></h3><p><span data-en="Confirmed draft → design references → self-contained HTML + review" data-zh="确认草稿 → 设计参考 → 单文件 HTML + 质检">确认草稿 → 设计参考 → 单文件 HTML + 质检</span></p><span class="trigger" data-en="TRIGGER: Turn my confirmed draft into an itinerary webpage." data-zh="触发：把确认的草稿做成攻略网页">触发：把确认的草稿做成攻略网页</span></article>
+        <article class="workflow-card"><h3><span data-en="Local Preview and Optional Sharing" data-zh="本地预览与可选分享">本地预览与可选分享</span></h3><p><span data-en="Open both outputs locally; deploy only on request" data-zh="本地打开双产物；仅按要求部署">本地打开双产物；仅按要求部署</span></p><span class="trigger" data-en="TRIGGER: Open locally; publish only if I ask." data-zh="触发：本地打开；需要时再发布">触发：本地打开；需要时再发布</span></article>
+      </div>
+    </div></section>
+
+    <section class="cta-section"><div class="container">
+      <h2><span data-en="Plan the trip. <em>Keep the itinerary webpage</em>." data-zh="规划旅行，也<em>留下攻略网页</em>。">规划旅行，也<em>留下攻略网页</em>。</span></h2>
+      <p><span data-en="Start with one sentence and keep both outputs." data-zh="从一句话开始，收下攻略草稿与攻略网页。">从一句话开始，收下攻略草稿与攻略网页。</span></p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/muippt/mu-travel-time/archive/refs/tags/v2.0.zip" target="_blank" rel="noopener"><span data-en="📦 Download Skill" data-zh="📦 下载 Skill">📦 下载 Skill</span></a>
+        <a class="btn btn-secondary" href="https://muippt.github.io/mu-skill-hub/" target="_blank" rel="noopener"><span data-en="📚 Browse the Skill Hub" data-zh="📚 浏览 Skill 合集">📚 浏览 Skill 合集</span></a>
+      </div>
+    </div></section>
+  </main>
+
+  <footer><div class="container">
+    <div class="footer-badges">
+      <a href="https://mp.weixin.qq.com/s/YLtXENt_7WzO2DgJCFUtPA" target="_blank" rel="noopener"><img src="https://img.shields.io/badge/木先生iPPT-07C160?logo=wechat&amp;logoColor=white" data-en-src="https://img.shields.io/badge/muippt-07C160?logo=wechat&amp;logoColor=white" data-zh-src="https://img.shields.io/badge/木先生iPPT-07C160?logo=wechat&amp;logoColor=white" alt="WeChat" height="20"></a>
+      <a href="https://xhslink.com/m/ESxtgUNMdl" target="_blank" rel="noopener"><img src="https://img.shields.io/badge/muippt-FF2442?logo=xiaohongshu&amp;logoColor=white" data-en-src="https://img.shields.io/badge/muippt-FF2442?logo=xiaohongshu&amp;logoColor=white" data-zh-src="https://img.shields.io/badge/木先生iPPT-FF2442?logo=xiaohongshu&amp;logoColor=white" alt="Xiaohongshu" height="20"></a>
+      <a href="https://item.m.jd.com/product/14547345.html" target="_blank" rel="noopener"><img src="https://img.shields.io/badge/著作-《图解团队管理》-BBDDE5?logo=bookstack&amp;logoColor=white" data-en-src="https://img.shields.io/badge/Book-Visual%20Team%20Management-BBDDE5?logo=bookstack&amp;logoColor=white" data-zh-src="https://img.shields.io/badge/著作-《图解团队管理》-BBDDE5?logo=bookstack&amp;logoColor=white" alt="Book" height="20"></a>
+      <a href="https://muippt.github.io/mu-skill-hub/" target="_blank" rel="noopener"><img src="https://img.shields.io/badge/mu--skill集合-9E95B7?logo=refinedgithub&amp;logoColor=white" data-en-src="https://img.shields.io/badge/mu--skillhub-9E95B7?logo=refinedgithub&amp;logoColor=white" data-zh-src="https://img.shields.io/badge/mu--skill集合-9E95B7?logo=refinedgithub&amp;logoColor=white" alt="mu-skillhub" height="20"></a>
+      <a href="https://github.com/muippt" target="_blank" rel="noopener"><img src="https://img.shields.io/badge/muippt-181717?logo=github&amp;logoColor=white" alt="GitHub" height="20"></a>
+    </div>
+  </div></footer>
+
+  <script>
+    (function(){
+      var btn=document.getElementById('langToggle');
+      var lang='zh';
+      function applyLang(l){
+        lang=l;
+        document.querySelectorAll('[data-'+l+']').forEach(function(el){
+          el.innerHTML=el.getAttribute('data-'+l);
+        });
+        document.querySelectorAll('img[data-'+l+'-src]').forEach(function(img){
+          var s=img.getAttribute('data-'+l+'-src');if(s)img.src=s;
+        });
+        document.documentElement.lang=l==='zh'?'zh-CN':'en';
+        btn.textContent=l==='zh'?'中':'EN';
+      }
+      applyLang('zh');
+      btn.addEventListener('click',function(){applyLang(lang==='zh'?'en':'zh')});
+    })();
+
+    (function(){
+      var btn=document.getElementById('themeToggle');
+      function setTheme(dark){
+        document.documentElement.classList.toggle('dark',dark);
+        btn.textContent=dark?'🌙':'☀️';
+      }
+      setTheme(false);
+      btn.addEventListener('click',function(){
+        setTheme(!document.documentElement.classList.contains('dark'));
+      });
+    })();
+  </script>
+</body>
+</html>

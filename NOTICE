@@ -1,0 +1,14 @@
+NOTICE
+======
+
+1. references/design-systems/ (74 brand design token sets + INDEX.md)
+   originates from https://github.com/VoltAgent/awesome-design-md
+   (MIT License). It has been ported into this repository as-is,
+   preserving the original format of each brand's files.
+
+2. scripts/amap_route.py and the overall methodology of this repository
+   are original work by the repository author (木老师 / muippt).
+
+3. Brand names and their design token analyses are provided for design
+   reference only. All brand names are trademarks of their respective
+   owners.
