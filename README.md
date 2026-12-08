@@ -27,9 +27,7 @@
 ### 🧳 Real Example
 **A real Southern Xinjiang road-trip page** — From one request to an 11-day, 2,950 km Southern Xinjiang itinerary page—day-by-day plan, departure options from three cities, sights, photo spots and budget, all in one page.
 
-![南疆自驾攻略网页截图](assets/showcase-nanjiang.jpg)
-
-*Screenshot of an actual generated page, made with mu-travel-time.*
+👉 [Download the real example page (Southern Xinjiang road trip, offline bundle, unzip and open the HTML)](https://muippt.github.io/mu-travel-time/showcase/nanjiang-roadtrip.zip)
 
 ---
 

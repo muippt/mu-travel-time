@@ -27,9 +27,7 @@
 ### 🧳 真实案例
 **一份真实的南疆自驾攻略网页** — 用户只说了一句需求，AI 便生成了这份 11 天、2,950 km 的南疆自驾攻略网页——逐日行程、三地出发方案、景点与机位、预算全部在内。
 
-![南疆自驾攻略网页截图](assets/showcase-nanjiang.jpg)
-
-*截图为实际生成页面，由 mu-travel-time 生成*
+👉 [下载真实案例网页（南疆自驾攻略，离线包，解压后双击 HTML 即可打开）](https://muippt.github.io/mu-travel-time/showcase/nanjiang-roadtrip.zip)
 
 ---
 
