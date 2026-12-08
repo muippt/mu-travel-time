@@ -1,6 +1,6 @@
 ---
 name: mu-travel-time
-version: 2.0
+version: 2.0.0
 author: 木老师
 license: MIT
 visibility: public
