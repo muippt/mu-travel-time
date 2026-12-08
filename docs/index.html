@@ -68,12 +68,16 @@
     .scenario h3{font-size:.96rem}
     .scenario p{color:var(--muted);font-size:.88rem}
     .tag{color:var(--accent);font-size:.72rem;font-weight:700;white-space:nowrap}
-    .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
     .card{display:flex;flex-direction:column;padding:22px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);transition:all var(--transition)}
     .card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 10px 30px rgba(0,0,0,.06)}
     .card h3{margin:0 0 10px;font-size:1rem;line-height:1.5}
     .card p{margin:0;color:var(--muted);font-size:.88rem}
     .hl-detail{margin-top:auto;padding-top:15px;color:var(--accent);font-size:.74rem;font-weight:700}
+    .showcase-fig{margin:26px 0 0;padding:14px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);transition:all var(--transition)}
+    .showcase-fig:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 10px 30px rgba(0,0,0,.06)}
+    .showcase-fig img{display:block;width:100%;height:auto;border-radius:8px}
+    .showcase-fig figcaption{margin-top:11px;color:var(--muted);font-size:.8rem;text-align:center}
     .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius)}
     .comparison-table{width:100%;min-width:900px;border-collapse:collapse;background:var(--card);font-size:.84rem}
     .comparison-table th,.comparison-table td{padding:15px 17px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
@@ -104,10 +108,12 @@
     @media(max-width:1100px){.nav-links{display:none}.nav-logo{max-width:calc(100vw - 250px)}}
     @media(max-width:768px){
       .container{padding:0 20px}.hero{padding:118px 0 58px}section{padding:54px 0}
-      .cards,.workflow{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .workflow{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
       .scenario{grid-template-columns:42px minmax(0,1fr) auto}.scenario p{grid-column:2 / -1}.scenario .tag{grid-column:3;grid-row:1}
       .nav-cta{display:none}.nav-logo{max-width:calc(100vw - 130px)}.cta-section{padding:76px 0}
     }
+    @media(max-width:1024px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:760px){.cards{grid-template-columns:1fr}}
     @media(max-width:480px){.nav-logo{font-size:.84rem;max-width:calc(100vw - 122px)}.hero-sub{font-size:1rem}.stat{padding:15px}.stat-num{font-size:2.4rem}.scenario{grid-template-columns:38px minmax(0,1fr)}.scenario .tag{grid-column:2;grid-row:auto}.scenario p{grid-column:2}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
     @media(prefers-color-scheme:dark){
@@ -162,6 +168,16 @@
         <article class="scenario"><div class="scenario-icon">🚗</div><h3><span data-en="Self-Drive Adventure" data-zh="自驾沿途探索">自驾沿途探索</span></h3><p><span data-en="Order stops and let the AMap API add real driving distances and times between them." data-zh="顺序规划停靠点，高德地图 API 算好景点间距离与用时。">顺序规划停靠点，高德地图 API 算好景点间距离与用时。</span></p><div class="tag"><span data-en="ROAD TRIP" data-zh="自驾">自驾</span></div></article>
         <article class="scenario"><div class="scenario-icon">💰</div><h3><span data-en="Budget Comparison" data-zh="多档预算比较">多档预算比较</span></h3><p><span data-en="Compare economy, comfort, and premium options with real Meituan Travel prices before choosing where to save or splurge." data-zh="比较经济、舒适、高端三档方案，酒店门票用美团酒旅真实价格，再决定预算分配。">比较经济、舒适、高端三档方案，酒店门票用美团酒旅真实价格，再决定预算分配。</span></p><div class="tag"><span data-en="BUDGET" data-zh="预算">预算</span></div></article>
       </div>
+    </div></section>
+
+    <section id="showcase"><div class="container">
+      <p class="section-label"><span data-en="✨ Real Example" data-zh="✨ 真实案例">✨ 真实案例</span></p>
+      <h2><span data-en="A real Southern Xinjiang road-trip page" data-zh="一份真实的南疆自驾攻略网页">一份真实的南疆自驾攻略网页</span></h2>
+      <p class="hero-sub"><span data-en="From one request to an 11-day, 2,950 km Southern Xinjiang itinerary page—day-by-day plan, departure options from three cities, sights, photo spots and budget, all in one page." data-zh="用户只说了一句需求，AI 便生成了这份 11 天、2,950 km 的南疆自驾攻略网页——逐日行程、三地出发方案、景点与机位、预算全部在内。">用户只说了一句需求，AI 便生成了这份 11 天、2,950 km 的南疆自驾攻略网页——逐日行程、三地出发方案、景点与机位、预算全部在内。</span></p>
+      <figure class="showcase-fig">
+        <img src="assets/showcase-nanjiang.jpg" alt="南疆自驾攻略网页截图" loading="lazy" decoding="async">
+        <figcaption><span data-en="Screenshot of an actual generated page, made with mu-travel-time." data-zh="截图为实际生成页面，由 mu-travel-time 生成">截图为实际生成页面，由 mu-travel-time 生成</span></figcaption>
+      </figure>
     </div></section>
 
     <section id="highlights"><div class="container">

@@ -24,6 +24,15 @@
 
 ---
 
+### 🧳 Real Example
+**A real Southern Xinjiang road-trip page** — From one request to an 11-day, 2,950 km Southern Xinjiang itinerary page—day-by-day plan, departure options from three cities, sights, photo spots and budget, all in one page.
+
+![南疆自驾攻略网页截图](assets/showcase-nanjiang.jpg)
+
+*Screenshot of an actual generated page, made with mu-travel-time.*
+
+---
+
 ### ✨ Core Highlights
 #### 🔌 Meituan Travel × AMap Official APIs
 Real hotel, ticket, and attraction prices with bookable links, plus driving distances and times between attractions; without keys it automatically falls back to live search, and anything unverifiable is labeled honestly.
